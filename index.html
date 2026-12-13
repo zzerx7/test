@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>London itinerary, 21–22 December 2026</title>
+<style>
+:root{--ink:#1b2a3a;--fog:#edf0f2;--card:#fff;--river:#2f6f8f;--lamp:#c98a1f;--muted:#5a6772;--line:#cdd5db;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--ink:#e8edf1;--fog:#141c24;--card:#1d2833;--river:#6bb3d1;--lamp:#e8a33d;--muted:#9aa8b3;--line:#33424f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fog);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app{max-width:720px;margin:0 auto;padding:0 12px 32px}
+h1{font:700 22px/1.2 Georgia,serif;margin:14px 0 2px}
+h2{font:700 18px/1.3 Georgia,serif;margin:20px 0 8px}
+.sub{color:var(--muted);margin:0 0 8px;font-size:13px}
+.seg{display:flex;gap:6px;margin:8px 0;overflow-x:auto}
+.seg button{flex:1;min-width:max-content;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 12px;border-radius:999px;font:inherit;font-size:15px}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--ink);color:var(--fog);border-color:var(--ink)}
+.mw{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#e4e8ea}
+#map{position:relative;height:clamp(300px,52vh,480px);touch-action:none;cursor:grab;overflow:hidden}
+#tl img{position:absolute;width:256px;height:256px;max-width:none;user-select:none}
+#rt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#rt polyline{fill:none;stroke:var(--lamp);stroke-width:4;stroke-dasharray:8 6;stroke-linejoin:round;stroke-linecap:round}
+.mk{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #fff;background:#1b2a3a;color:#fff;font:700 13px system-ui,sans-serif;display:grid;place-items:center;padding:0;box-shadow:0 1px 4px rgba(0,0,0,.45);cursor:pointer}
+.mk.opt{width:22px;height:22px;margin:-11px 0 0 -11px;background:#fff;border:3px solid #1b2a3a;color:#1b2a3a}
+.mk.on{background:#c98a1f;border-color:#fff;box-shadow:0 0 0 4px rgba(201,138,31,.45),0 2px 6px rgba(0,0,0,.5);z-index:3;transform:scale(1.25)}
+.mk.opt.on{background:#c98a1f}
+.zm{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:6px;z-index:4}
+.zm button{width:40px;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:700 20px system-ui}
+.at{position:absolute;left:6px;bottom:4px;font-size:11px;background:rgba(255,255,255,.8);color:#333;padding:0 4px;border-radius:3px;z-index:2}
+#off{position:absolute;left:8px;right:56px;top:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;z-index:4}
+#sheet{position:absolute;left:0;right:0;bottom:0;max-height:75%;overflow:auto;background:var(--card);border-top:1px solid var(--line);border-radius:14px 14px 0 0;padding:14px 16px 16px;z-index:6;box-shadow:0 -4px 14px rgba(0,0,0,.25)}
+#sheet h3{font:700 19px/1.25 Georgia,serif;margin:0 28px 2px 0}
+#sheet p{margin:6px 0;font-size:15px}
+#sheet .meta{font-size:13px;color:var(--muted)}
+#sheet .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;color:var(--ink);font-size:24px}
+.go{display:inline-block;background:var(--river);color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;font-size:15px;margin-top:4px}
+.tag{font-size:12px;font-weight:700;color:var(--lamp)}
+ol.ev{list-style:none;margin:10px 0;padding:0}
+ol.ev li{margin:6px 0}
+ol.ev button{display:flex;gap:10px;width:100%;text-align:left;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+ol.ev button.on{border-color:var(--lamp);box-shadow:0 0 0 2px var(--lamp)}
+.nb{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--fog);display:grid;place-items:center;font-size:13px;font-weight:700}
+.nb.o{background:none;border:2px solid var(--ink);color:var(--ink)}
+.et{font-size:12px;color:var(--muted);display:block}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+td+td,th+th{text-align:right;white-space:nowrap}
+tfoot td{font-weight:700;border-bottom:0}
+label.rate{display:flex;gap:8px;align-items:center;margin:10px 0;font-size:14px;color:var(--muted)}
+input[type=number]{width:80px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none}
+.note{font-size:14px;color:var(--muted)}
+#map{touch-action:auto;cursor:auto}#map iframe{width:100%;height:100%;border:0;display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app">
+<h1>London, 21–22 December 2026</h1>
+<p class="sub">Base: Leman Locke, 15 Leman Street, London E1 8EN</p>
+<div class="seg" id="views" role="tablist">
+<button role="tab" data-v="m" aria-selected="true">Map</button>
+<button role="tab" data-v="c" aria-selected="false">Costs</button>
+<button role="tab" data-v="t" aria-selected="false">Before you go</button>
+</div>
+
+<section id="vm">
+<div class="seg" id="days"><button data-d="1" aria-pressed="true">Day 1 · Mon 21 Dec</button><button data-d="2" aria-pressed="false">Day 2 · Tue 22 Dec</button></div>
+<button class="go" id="fit" type="button" style="border:0;font:inherit;font-size:15px;margin:0 0 8px">Show whole day on the map</button>
+<div class="mw">
+<div id="map"><iframe id="gm" title="Google Map" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div id="off" hidden>You appear to be offline. The map needs internet.</div></div>
+<div id="sheet" hidden></div>
+</div>
+<p class="note">Tap an event to show it on the map and see its details. ○ marks optional stops. The map is Google Maps and needs internet.</p>
+<ol class="ev" id="ev"></ol>
+</section>
+
+<section id="vc" hidden>
+<h2>Day 1 budget</h2>
+<table><thead><tr><th>Item</th><th>£ low–high</th></tr></thead><tbody id="b1"></tbody><tfoot><tr><td>Total</td><td id="t1"></td></tr></tfoot></table>
+<h2>Day 2 budget</h2>
+<table><thead><tr><th>Item</th><th>£ low–high</th></tr></thead><tbody id="b2"></tbody><tfoot><tr><td>Total</td><td id="t2"></td></tr></tfoot></table>
+<h2>Both days</h2>
+<table><tbody><tr><td>Total in £</td><td id="tg"></td></tr><tr><td>Approx. in RM</td><td id="tr"></td></tr></tbody></table>
+<label class="rate">RM per £1 <input id="rate" type="number" step="0.01" min="0" value="5.4" inputmode="decimal"></label>
+<p class="note">Excludes accommodation, the airport transfer, St Paul’s interior admission, the Tower Bridge exhibition and paid Tate exhibitions. Recheck ticket prices before travel.</p>
+</section>
+
+<section id="vt" hidden>
+<h2>Before you go</h2>
+<label class="chk"><input type="checkbox" data-k="a"><span>Book the Tower of London in advance. This itinerary is not a timed-entry confirmation.</span></label>
+<label class="chk"><input type="checkbox" data-k="b"><span>Check Christmas-week opening hours for each stop.</span></label>
+<label class="chk"><input type="checkbox" data-k="c"><span>Recheck ticket prices.</span></label>
+<label class="chk"><input type="checkbox" data-k="d"><span>Confirm halal status with Borough Market vendors on the day.</span></label>
+<label class="chk"><input type="checkbox" data-k="e"><span>Download the London area for offline use in Google Maps.</span></label>
+</section>
+</div>
+
+<script>
+(function(){
+var H=[51.5129,-0.0710];
+var EV=[
+{d:1,id:"a1",t:"3:25 pm",n:"Land at Heathrow",x:"Clear immigration and collect luggage. The pre-arranged airport transfer to the hotel is already paid and is not in your budget.",tr:"Prepaid airport transfer"},
+{d:1,id:"a2",t:"After airport formalities",n:"Check in at Leman Locke",ll:H,q:"Leman Locke 15 Leman Street London E1 8EN",x:"15 Leman Street, London E1 8EN. Check in, unpack and freshen up. Keep the evening unstructured."},
+{d:1,id:"a3",t:"Evening",n:"Dinner near the hotel",at:"a2",q:"restaurants near Leman Locke London",x:"Ideas: Oummi Bon Appetit (Lebanese / Middle Eastern-style), Tajmahal Indian Cuisine (Indian), or a nearby halal burger or casual takeaway.",c:"Dinner £15–25, drinks and snacks £3–8"},
+{d:1,id:"a4",t:"Optional evening",n:"Goodman’s Fields / Piazza walk",ll:[51.5136,-0.0722],o:1,q:"Goodman's Fields London",x:"A very short neighbourhood stroll. The easiest option after travelling.",tr:"On foot"},
+{d:1,id:"a5",t:"Optional evening",n:"Old Spitalfields Market",ll:[51.5195,-0.0750],o:1,q:"Old Spitalfields Market London",x:"Browse the market and nearby Christmas-season atmosphere. About 10–15 minutes’ walk. Check trader and event hours.",tr:"On foot"},
+{d:1,id:"a6",t:"Optional evening",n:"Tower Bridge night view",ll:[51.5055,-0.0754],o:1,q:"Tower Bridge London",x:"A longer walk for photographs of the illuminated bridge. Only if you are not too tired.",tr:"On foot"},
+{d:2,id:"b1",t:"8:30–9:00 am",n:"Breakfast near Leman Locke",ll:H,q:"cafes near Leman Locke London",x:"Start early. The walk begins from the hotel.",tr:"Walking route: about 5.0 km, 63 minutes in total, not counting stops, queues or meals"},
+{d:2,id:"b2",t:"9:00–11:30 am",n:"Tower of London",ll:[51.5081,-0.0759],q:"Tower of London",x:"Main paid attraction. Allow 2–2.5 hours. Prioritise the Crown Jewels and the historic grounds. Book in advance and check Christmas opening hours.",c:"Adult admission approx. £38"},
+{d:2,id:"b3",t:"11:30 am–12:00 pm",n:"Tower Bridge",ll:[51.5055,-0.0754],q:"Tower Bridge London",x:"Walk across and take photographs. The bridge exhibition is optional.",tr:"On foot"},
+{d:2,id:"b4",t:"12:00–1:00 pm",n:"Borough Market",ll:[51.5055,-0.0910],q:"Borough Market London",x:"Lunch and browse the food stalls. Confirm halal status with individual vendors.",c:"Lunch £15–25",tr:"On foot"},
+{d:2,id:"b5",t:"1:00–1:20 pm",n:"London Bridge",ll:[51.5079,-0.0877],q:"London Bridge London",x:"Walk across and enjoy the Thames and Shard views.",tr:"On foot"},
+{d:2,id:"b6",t:"1:45–2:15 pm",n:"St Paul’s Cathedral",ll:[51.5138,-0.0984],q:"St Paul's Cathedral London",x:"Exterior visit and the surrounding area. Interior admission is optional and not in the budget. Afterwards, continue at your own pace.",tr:"On foot"},
+{d:2,id:"o1",t:"Optional · 15–20 min",n:"St Dunstan in the East",ll:[51.5097,-0.0800],o:1,q:"St Dunstan in the East London",x:"Atmospheric garden among historic church ruins. Best optional addition."},
+{d:2,id:"o2",t:"Optional · 20–30 min",n:"Leadenhall Market",ll:[51.5129,-0.0835],o:1,q:"Leadenhall Market London",x:"Attractive Victorian covered market with shops and cafés. Best optional addition."},
+{d:2,id:"o3",t:"Optional · 15–20 min",n:"Millennium Bridge",ll:[51.5095,-0.0985],o:1,q:"Millennium Bridge London",x:"Pedestrian bridge with a well-known view towards St Paul’s. Best optional addition."},
+{d:2,id:"o4",t:"Optional · 45–60 min",n:"Tate Modern",ll:[51.5076,-0.0994],o:1,q:"Tate Modern London",x:"Free general collection, subject to opening arrangements. Keep flexible. Paid exhibitions are not in the budget."},
+{d:2,id:"o5",t:"Optional · short stop",n:"Shakespeare’s Globe",ll:[51.5081,-0.0972],o:1,q:"Shakespeare's Globe London",x:"Theatre reconstruction. An exterior visit is a short stop. Keep flexible."},
+{d:2,id:"o6",t:"Optional · 15–20 min",n:"Hay’s Galleria",ll:[51.5060,-0.0860],o:1,q:"Hay's Galleria London",x:"Covered riverside shopping and dining area near London Bridge."}
+];
+var $=function(i){return document.getElementById(i)};
+var KEY=""; /* optional: paste a Google Maps Embed API key between the quotes */
+var GM=$("gm"),SH=$("sheet"),LS=$("ev"),day=1;
+function byId(id){return EV.filter(function(x){return x.id===id})[0]}
+function rq(e){return e.id==="b1"?"Leman Locke, 15 Leman Street, London E1 8EN":e.q}
+function pl(q){return KEY?"https://www.google.com/maps/embed/v1/place?key="+KEY+"&zoom=16&q="+encodeURIComponent(q):"https://maps.google.com/maps?q="+encodeURIComponent(q)+"&z=16&output=embed"}
+function rt(qs){
+  var o=qs[0],d=qs[qs.length-1],w=qs.slice(1,-1);
+  if(KEY)return "https://www.google.com/maps/embed/v1/directions?key="+KEY+"&mode=walking&origin="+encodeURIComponent(o)+"&destination="+encodeURIComponent(d)+(w.length?"&waypoints="+encodeURIComponent(w.join("|")):"");
+  return "https://maps.google.com/maps?saddr="+encodeURIComponent(o)+"&daddr="+w.concat(d).map(encodeURIComponent).join("+to:")+"&dirflg=w&output=embed";
+}
+function clear(){document.querySelectorAll("#ev button").forEach(function(b){b.classList.remove("on")})}
+function overview(){
+  var m=EV.filter(function(e){return e.d===day&&e.ll&&!e.o});
+  clear();SH.hidden=true;
+  GM.src=m.length>1?rt(m.map(rq)):pl(rq(m[0]));
+}
+function setDay(d){
+  day=d;LS.innerHTML="";
+  document.querySelectorAll("#days button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.d===d)});
+  var i=0;
+  EV.filter(function(e){return e.d===d}).forEach(function(e){
+    var lab=e.ll?(e.o?"○":++i):"–",cls=e.ll&&!e.o?"nb":"nb o";
+    var li=document.createElement("li"),bt=document.createElement("button");
+    bt.dataset.id=e.id;
+    bt.innerHTML='<span class="'+cls+'">'+lab+'</span><span><b>'+e.n+'</b><span class="et">'+e.t+'</span></span>';
+    bt.onclick=function(){sel(e.id)};li.appendChild(bt);LS.appendChild(li);
+  });
+  overview();
+}
+function sel(id){
+  var e=byId(id),qq=e.at?e.q:rq(e);
+  document.querySelectorAll("#ev button").forEach(function(b){b.classList.toggle("on",b.dataset.id===id)});
+  if(qq)GM.src=pl(qq);
+  var link=e.q?'<a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.q)+'">Open in Google Maps</a>':"";
+  SH.innerHTML='<button class="x" aria-label="Close details">×</button><span class="tag">'+(e.o?"OPTIONAL":"")+'</span><h3>'+e.n+'</h3><div class="meta">'+e.t+'</div><p>'+e.x+'</p>'+(e.c?'<p><b>Cost:</b> '+e.c+'</p>':"")+(e.tr?'<p><b>Getting there:</b> '+e.tr+'</p>':"")+link;
+  SH.querySelector(".x").onclick=function(){SH.hidden=true;clear()};
+  SH.hidden=false;SH.scrollTop=0;
+}
+$("fit").onclick=overview;
+document.querySelectorAll("#days button").forEach(function(b){b.onclick=function(){setDay(+b.dataset.d)}});
+function net(){$("off").hidden=navigator.onLine}
+window.addEventListener("online",net);window.addEventListener("offline",net);net();
+
+var vs={m:"vm",c:"vc",t:"vt"};
+document.querySelectorAll("#views button").forEach(function(b){b.onclick=function(){
+  document.querySelectorAll("#views button").forEach(function(x){x.setAttribute("aria-selected",x===b)});
+  for(var k in vs)$(vs[k]).hidden=k!==b.dataset.v;
+  
+}});
+
+var D1=[["Dinner",15,25],["Drinks / snacks",3,8],["Miscellaneous",0,5]];
+var D2=[["Tower of London adult admission (approx.)",38,38],["Lunch",15,25],["Dinner",15,25],["Drinks / snacks",5,10],["Local transport allowance",0,6]];
+function rng(a,b){return a===b?"£"+a:"£"+a+"–"+b}
+function fill(bd,tt,rows){var lo=0,hi=0,s="";rows.forEach(function(r){lo+=r[1];hi+=r[2];s+="<tr><td>"+r[0]+"</td><td>"+rng(r[1],r[2])+"</td></tr>"});$(bd).innerHTML=s;$(tt).textContent=rng(lo,hi);return[lo,hi]}
+var a=fill("b1","t1",D1),b=fill("b2","t2",D2),lo=a[0]+b[0],hi=a[1]+b[1];
+$("tg").textContent=rng(lo,hi);
+function rm(){var r=parseFloat($("rate").value)||0;$("tr").textContent="RM"+Math.round(lo*r)+"–"+Math.round(hi*r)}
+$("rate").addEventListener("input",rm);rm();
+document.querySelectorAll(".chk input").forEach(function(k){
+  try{k.checked=localStorage.getItem("ldn-"+k.dataset.k)==="1"}catch(e){}
+  k.addEventListener("change",function(){try{localStorage.setItem("ldn-"+k.dataset.k,k.checked?"1":"0")}catch(e){}});
+});
+setDay(1);
+})();
+</script>
+</body>
+</html>
